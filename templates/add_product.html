@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Product</title>
+</head>
+<body>
+  <h1>Add Product</h1>
+  <form method="POST">
+    Name: <input type="text" name="name" required><br>
+    Price: <input type="number" name="price" step="0.01" required><br>
+    Stock: <input type="number" name="stock" required><br>
+    Category:
+    <select name="category_id" required>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}">{{ cat.name }}</option>
+      {% endfor %}
+    </select><br>
+    <button type="submit">Add</button>
+  </form>
+  <a href="{{ url_for('list_products') }}">Back</a>
+</body>
+</html>
